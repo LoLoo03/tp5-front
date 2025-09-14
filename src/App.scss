@@ -1,0 +1,198 @@
+/* Variables y Estilos Generales */
+:root {
+    --primary-color: #4a90e2;
+    --primary-hover-color: #357abd;
+    --secondary-color: #f5f7fa;
+    --text-color: #333;
+    --border-color: #e1e8ed;
+    --background-color: #f0f2f5;
+    --success-color: #28a745;
+    --edit-color: #ffc107;
+    --edit-hover-color: #e0a800;
+    --delete-color: #dc3545;
+    --delete-hover-color: #c82333;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+}
+
+.app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+header h1 {
+    margin: 0;
+}
+
+/* Estilos para el Login */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 80vh;
+}
+
+.login-container form {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.login-container h2 {
+  margin-bottom: 10px;
+}
+
+.login-container p {
+  margin-bottom: 25px;
+  color: #666;
+}
+
+.error-message {
+  color: var(--delete-color);
+  margin-top: 15px;
+  font-size: 0.9em;
+}
+
+.logout-button {
+  background-color: var(--delete-color);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+.logout-button:hover {
+    background-color: var(--delete-hover-color);
+}
+
+
+/* Estilos de Formularios */
+.form-container, .device-list-container {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+}
+
+input, select, button {
+    font-size: 1rem;
+    padding: 0.8rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: var(--primary-hover-color);
+}
+
+.form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+.form-actions button {
+    width: auto;
+    padding: 0.8rem 1.5rem;
+}
+.form-actions .cancel {
+    background-color: #6c757d;
+}
+.form-actions .cancel:hover {
+    background-color: #5a6268;
+}
+
+
+/* Estilos de la Tabla */
+.table-wrapper {
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th, td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+th {
+    background-color: var(--secondary-color);
+}
+.actions button {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+    margin-right: 0.5rem;
+}
+.actions .edit { background-color: var(--edit-color); }
+.actions .edit:hover { background-color: var(--edit-hover-color); }
+.actions .delete { background-color: var(--delete-color); }
+.actions .delete:hover { background-color: var(--delete-hover-color); }
+
+/* Indicadores de Estado */
+.status {
+    padding: 0.3rem 0.6rem;
+    border-radius: 16px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: white;
+}
+.status.en-almacén { background-color: #17a2b8; }
+.status.en-uso { background-color: var(--success-color); }
+.status.en-reparación { background-color: #ffc107; color: var(--text-color); }
+.status.de-baja { background-color: #6c757d; }
+
+/* Mensajes de notificación */
+.message {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    text-align: center;
+    color: white;
+}
+.message.success {
+    background-color: var(--success-color);
+}
+.message.error {
+    background-color: var(--delete-color);
+}
+
